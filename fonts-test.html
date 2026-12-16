@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字型比較｜南機場</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  /* 筑紫明朝、花園明朝只用這台電腦裝好的字型測試（local），上網的人看不到 */
+  /* 直接叫用本機已安裝的字型名稱 */
+  @font-face{font-family:"T-Hand";src:url("fonts/ChenYuluoyan-subset.woff2") format("woff2"),local("辰宇落雁體 Thin"),local("ChenYuluoyan-Thin")}
+  body{margin:0;background:#ece4d3;color:#2c2620;font-family:"Noto Serif TC",serif}
+  header{padding:40px 5vw 10px}
+  header h1{font-size:28px;margin:0 0 8px}
+  header p{font-size:15px;color:#6b5d4c;max-width:760px;line-height:1.8;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:30px 5vw 60px}
+  .col{background:#faf6ec;padding:26px 26px 30px;box-shadow:0 8px 24px rgba(60,40,20,.15)}
+  .tag{font-size:13px;color:#a8452c;letter-spacing:.1em;margin:0 0 4px}
+  .lic{font-size:12px;color:#7b6f61;margin:0 0 20px;line-height:1.6}
+  .col h2{font-size:42px;line-height:1.3;margin:0 0 .3em;font-weight:900}
+  .col .sub{font-size:19px;font-weight:600;margin:0 0 1em}
+  .col p.body{font-size:18px;line-height:2;margin:0 0 1em}
+  .col .small{font-size:14px;color:#6b5d4c}
+  .hand{font-family:"T-Hand",serif;font-size:21px;color:#4b3f33;margin-top:18px;padding-top:14px;border-top:1px dashed #cdbfa6}
+  .f1 .x{font-family:"Noto Serif TC",serif}
+  .f2 .x{font-family:"TsukuOldMin Shinjitai","筑紫舊明朝 日式新形","筑紫旧明朝 日本新体","Noto Serif TC",serif}
+  .f3 .x{font-family:"HanaMinA","花園明朝A","Noto Serif TC",serif}
+  .miss{font-size:13px;color:#b2321f;margin-top:10px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>字型比較：同一段內容，三種明體</h1>
+  <p>主站目前用思源宋體。筑紫明朝和花園明朝只讀這台電腦上裝好的字型，所以只有在你的電腦上看得到；沒裝的電腦會自動退回思源宋體。最下面一行是手寫字「辰宇落雁體」。</p>
+</header>
+<div class="grid">
+  <section class="col f1">
+    <p class="tag">A｜思源宋體（Noto Serif TC）</p>
+    <p class="lic">免費（OFL），可以直接放上網，主站目前用這個。</p>
+    <div class="x">
+      <h2>南機場，<br>燈還亮著</h2>
+      <p class="sub">老公寓樓下的夜市，走到都市更新的路口</p>
+      <p class="body">下午兩點多，中華路二段的巷子還很安靜。攤車一台一台停在路邊，鐵捲門半開。抬頭，是五層樓的老公寓，鐵窗一格接著一格。</p>
+      <p class="small">攤位、熟客、下午兩點推出來的攤車，還有樓上的窗。1964・92.82%・單元四</p>
+    </div>
+    <p class="hand">下午三點，先把今晚要賣的備好。</p>
+  </section>
+  <section class="col f2">
+    <p class="tag">B｜筑紫明朝（TsukuOldMin）</p>
+    <p class="lic">商用字型（Fontworks），要上網需要購買網頁授權；這裡只用本機字型試看。</p>
+    <div class="x">
+      <h2>南機場，<br>燈還亮著</h2>
+      <p class="sub">老公寓樓下的夜市，走到都市更新的路口</p>
+      <p class="body">下午兩點多，中華路二段的巷子還很安靜。攤車一台一台停在路邊，鐵捲門半開。抬頭，是五層樓的老公寓，鐵窗一格接著一格。</p>
+      <p class="small">攤位、熟客、下午兩點推出來的攤車，還有樓上的窗。1964・92.82%・單元四</p>
+    </div>
+    <p class="hand">下午三點，先把今晚要賣的備好。</p>
+    <p class="miss" id="m2"></p>
+  </section>
+  <section class="col f3">
+    <p class="tag">C｜花園明朝（HanaMinA）</p>
+    <p class="lic">免費。字很全，但筆畫偏細、粗細只有一種，標題不會變粗。</p>
+    <div class="x">
+      <h2>南機場，<br>燈還亮著</h2>
+      <p class="sub">老公寓樓下的夜市，走到都市更新的路口</p>
+      <p class="body">下午兩點多，中華路二段的巷子還很安靜。攤車一台一台停在路邊，鐵捲門半開。抬頭，是五層樓的老公寓，鐵窗一格接著一格。</p>
+      <p class="small">攤位、熟客、下午兩點推出來的攤車，還有樓上的窗。1964・92.82%・單元四</p>
+    </div>
+    <p class="hand">下午三點，先把今晚要賣的備好。</p>
+    <p class="miss" id="m3"></p>
+  </section>
+</div>
+<script>
+  // 檢查本機字型有沒有讀到
+  document.fonts.ready.then(function(){
+    [["TsukuOldMin Shinjitai","m2","筑紫明朝"],["HanaMinA","m3","花園明朝"]].forEach(function(f){
+      if(!document.fonts.check('20px "' + f[0] + '"', '南')) document.getElementById(f[1]).textContent = '這台電腦讀不到' + f[2] + '，目前顯示的是思源宋體。';
+    });
+  });
+</script>
+</body>
+</html>

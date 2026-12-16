@@ -1,0 +1,5 @@
+辰宇落雁體 Chenyuluoyan
+Copyright (c) 2022, Wang, Li-Yu & Liu, Wei-Chen.
+授權：SIL Open Font License 1.1（可自由使用、可嵌入網頁）。
+本資料夾的 ChenYuluoyan-subset.woff2 只保留網頁用到的字，以縮小檔案。
+改了網頁文字之後，若有新字顯示成別的字型，需要重新子集化。
