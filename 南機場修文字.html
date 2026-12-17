@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>樓下的夜市，樓上的日子｜南機場</title>
+<meta name="description" content="臺北南機場公寓的樓下，夜市從下午開到深夜。整宅都更已經簽約，攤位的下一步還沒有人說得準。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="leader" id="leader" aria-hidden="true"><canvas id="leaderCanvas"></canvas><span class="leader-skip">點一下，開啟聲音</span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+
+<!-- 片頭倒數（每次開啟分頁只播一次，點一下可跳過） -->
+
+<!-- 左下角兩顆小圖示：老電影效果、夜市的聲音 -->
+<div class="dock">
+  <button class="icon-btn" id="filmToggle" type="button" aria-pressed="true" aria-label="老電影效果" data-tip="老電影效果">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="1.5"/><path d="M11 4v24M21 4v24"/><path d="M8.6 7.5h.8M8.6 12h.8M8.6 16.5h.8M8.6 21h.8M8.6 25h.8M22.6 7.5h.8M22.6 12h.8M22.6 16.5h.8M22.6 21h.8M22.6 25h.8"/><rect x="13" y="9" width="6" height="6"/><rect x="13" y="18" width="6" height="6"/></svg>
+  </button>
+  <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="夜市的聲音" data-tip="關掉聲音">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z"/><path class="wave" d="M21 11q3 5 0 10"/><path class="wave" d="M24.5 8q5.5 8 0 16"/><path class="mute" d="M21 12l8 8M29 12l-8 8"/></svg>
+  </button>
+</div>
+<audio id="ambience" src="media/ambience.mp3" loop preload="none"></audio>
+
+<!-- 1｜開場：影片 -->
+<header class="cover film" id="s1">
+  <div class="cover-media parallax">
+    <img src="img/DSC_3094.jpg" alt="晚上的南機場夜市，主街擠滿走動的人">
+    <video id="coverVideo" class="film-video" muted loop playsinline autoplay preload="auto" poster="img/DSC_3094.jpg"><source src="media/opening.mp4" type="video/mp4"></video>
+  </div>
+  <div class="cover-text">
+    <p class="kicker">臺北・中華路二段　南機場夜市</p>
+    <h1>樓下的夜市，<br>樓上的日子</h1>
+    <p class="subtitle">南機場夜市，在都市更新之前</p>
+    <p class="dek">攤位開在六十年的整建住宅樓下，從下午一直亮到深夜。南機場都更案正在逐區進行簽約，樓下這些攤子的下一步，還沒有人說得準。</p>
+    <p class="byline">文字、攝影｜鍾德蓉、李翊瑄、黃天慧</p>
+  </div>
+  <p class="scroll-hint">往下捲</p>
+</header>
+
+<main>
+
+<!-- 開場：下午，攤車推出來 -->
+<section class="opener" id="opener">
+  <div class="opener-stage" id="openerStage" data-step="0">
+    <div class="op-bg">
+      <img data-s="0" src="img/IMG_9919.jpg" alt="下午的南機場夜市入口，招牌還沒亮，攤位前只有零星的人">
+      <img data-s="1" src="img/IMG_9939.jpg" alt="下午的夜市巷道，攤車沿路停著，一個人從中間走過，後面有機車" loading="lazy">
+      <img data-s="2" src="img/IMG_9938.jpg" alt="一個人推著推車走在巷子裡，旁邊有機車騎過" loading="lazy">
+      <img data-s="3" src="img/IMG_9971.jpg" alt="夜市入口的「南機場夜市」招牌，後面是紅磚老公寓，窗外裝著鐵窗" loading="lazy">
+    </div>
+    <div class="op-texts">
+      <div class="op-t" data-t="0"><p class="op-first">下午三點，南機場夜市的入口。<br>招牌還沒全亮，但幾個攤位已有人潮。</p></div>
+      <div class="op-t" data-t="1"><p class="card">攤車一台一台停在路邊，帆布還蓋著。行人從攤車中間走過去，機車在後面慢慢跟著。</p></div>
+      <div class="op-t" data-t="2"><p class="card">有人推著推車經過。胡椒餅的攤子裡已經有人在忙，平日下午，胡椒餅三點就開爐。</p></div>
+      <div class="op-t" data-t="3"><p class="card">抬頭，招牌後面就是老公寓：紅磚牆、一扇扇窗戶，窗外裝著鐵窗。這裡是南機場整建住宅，第一期在 1964 年蓋好，到今天已過六十多年。<a class="cite" href="#src-3">3</a></p></div>
+      <div class="op-t" data-t="4"><p class="op-big">樓下做生意，樓上過日子。<br>這條住商合一的夜市，接下來要改建了。</p></div>
+    </div>
+    <div class="op-pile">
+      <figure class="op-print print" data-s="1"><img src="img/MVI_9940.jpg" alt="下午的攤車，旁邊的推車用咖啡色帆布蓋著"><figcaption>15:29　帆布還蓋著</figcaption></figure>
+      <figure class="op-print print" data-s="2"><img src="img/IMG_9923.jpg" alt="胡椒餅攤裡已經有人在準備"><figcaption>15:21　胡椒餅攤</figcaption></figure>
+      <figure class="op-print print" data-s="3"><img src="img/IMG_9971_up.jpg" alt="招牌後方公寓的紅磚牆，窗外裝著鐵窗"><figcaption>16:44　招牌後面的公寓，紅磚牆上一格一格的鐵窗</figcaption></figure>
+    </div>
+  </div>
+  <div class="opener-steps" aria-hidden="true">
+    <div class="op-step" data-step="0"></div>
+    <div class="op-step" data-step="1"></div>
+    <div class="op-step" data-step="2"></div>
+    <div class="op-step" data-step="3"></div>
+    <div class="op-step" data-step="4"></div>
+  </div>
+</section>
+
+
+<!-- 備料：影片＋相片拼貼 -->
+<section class="collage collage-prep">
+  <figure class="clip-print print tilt-l drop"><video class="loop-clip" data-src="media/prep.mp4" muted loop playsinline preload="none" poster="img/IMG_9927.jpg"></video><figcaption class="hand">胡椒餅攤，紙袋一個一個撐開，等著裝餅。</figcaption></figure>
+  <div class="collage-side">
+    <figure class="print tilt-r drop"><img class="develop" src="img/IMG_9951.jpg" alt="攤位中間長著一棵大樹，戴帽子的阿姨站在玻璃櫃後，旁邊的桌子坐著客人" loading="lazy"><figcaption class="hand">攤子正中間長著一棵大樹，桌椅就擺在樹旁邊。</figcaption></figure>
+    <figure class="print tilt-l drop"><img class="develop" src="img/IMG_9926.jpg" alt="胡椒餅攤的店家把餅遞給客人" loading="lazy"><figcaption class="hand">第一批胡椒餅遞出去。</figcaption></figure>
+  </div>
+</section>
+
+
+<!-- 2｜人物：莊阿姨的豬血糕 -->
+<section class="person">
+  <div class="person-media">
+    <figure class="print tilt-r drop"><img class="develop" src="img/IMG_9931.jpg" alt="陳記豬血糕攤車，穿紅圍裙的阿姨站在攤車旁" loading="lazy"></figure>
+    <figure class="print tilt-l drop pin"><img src="img/IMG_9932.jpg" alt="陳記豬血糕的招牌，寫著創立於民國57年" loading="lazy"><figcaption class="hand">招牌上寫著：創立於民國 57 年。</figcaption></figure>
+  </div>
+  <div class="person-text reveal">
+    <p class="section-label">第 21 號攤</p>
+    <h2>一家豬血糕小攤位，<br>一擺就是五十多年</h2>
+    <p>莊阿姨的豬血糕，是從婆婆手上接下來的。算一算，這攤子已經在這裡五十多年。</p>
+    <p>平日下午兩點出攤，假日中午十二點就來，一直做到晚上十一點。每個月，她要交三千元的清潔費。</p>
+    <p>談到都更，她說這裡本來就很多危樓，沒有特別的意見，就等政府進一步通知。</p>
+  </div>
+</section>
+
+<article class="story bridge">
+  <p class="reveal">一個攤子，可以在同一條巷子擺上<span class="nw">五十年。</span><br>那這條巷子，又是從什麼時候<span class="nw">開始有夜市的？</span></p>
+</article>
+
+<!-- 字卡：第一章 -->
+<section class="intertitle film">
+  <div class="it-card reveal"><p class="it-no">第一章</p><p class="it-title">一座不存在的機場</p></div>
+</section>
+
+<figure class="full-bleed parallax film">
+  <img class="develop" src="img/DSC_3005.jpg" alt="磚牆上的鐵字「南機場」，被路燈照亮" loading="lazy">
+</figure>
+
+<article class="story">
+  <h2 class="reveal">夜市出現之前，<br>這裡是什麼樣子？</h2>
+  <p class="reveal">夜市裡找不到任何一架飛機。「南機場」這個名字，來自一座早就不在的機場。</p>
+  <p class="reveal">日治時期，現在的青年公園一帶是古亭庄練兵場。1914 年，日本飛行家野島銀藏在這裡開著飛機升空表演，這片空地後來就被叫做南機場。<a class="cite" href="#src-1">1</a> 至於為什麼是「南」，一般的說法是因為北邊已經有了松山機場。<a class="cite" href="#src-2">2</a></p>
+  <p class="reveal">夜市旁的南機場公寓，其實不在當年的機場上，只是沿用了這個名字。<a class="cite" href="#src-2">2</a></p>
+</article>
+
+<figure class="album-page">
+  <div class="print tilt-r drop"><img class="develop" src="img/IMG_9983.jpg" alt="夜市入口招牌上的螺旋槳造型裝飾，後方是紅磚老公寓" loading="lazy"></div>
+  <figcaption class="hand drop">唯一的「飛機」，在入口招牌上：一顆不會轉的螺旋槳。</figcaption>
+</figure>
+
+<!-- 4｜歷史變化：航照 -->
+<section class="sidecar" id="s4">
+  <div class="sidecar-media">
+    <div class="sidecar-frame print">
+      <div class="sc-window">
+        <img class="sc-img is-on" data-k="1963" src="img/aerial-1963.jpg" alt="1963 年航照，畫面中間是田地和水塘" loading="lazy">
+        <img class="sc-img" data-k="1965" src="img/aerial-1965.jpg" alt="1965 年航照，田地上出現成排的長條形建築" loading="lazy">
+        <img class="sc-img" data-k="1968" src="img/aerial-1968.jpg" alt="1968 年航照，建築更密" loading="lazy">
+        <img class="sc-img sc-map" data-k="map" src="img/aerial-1968map.jpg" alt="1968 年臺北市街圖，標著「國民住宅」和「忠義國校」" loading="lazy">
+        <svg class="sc-mark" viewBox="0 0 1388 797" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <polygon class="mk mk-photo" points="330,215 700,135 760,350 600,468 330,330"/>
+          <polygon class="mk mk-map" points="415,212 690,212 690,360 415,360"/>
+        </svg>
+        <span class="sc-label" id="scLabel">今天的南機場整宅（約略位置）</span>
+      </div>
+      <span class="sc-year" id="scYear">1963</span>
+    </div>
+    <p class="sc-credit">來源：中央研究院「臺北市百年歷史地圖」。各張截圖的縮放比例不完全相同，框線為約略位置。</p>
+  </div>
+  <div class="sidecar-text">
+    <div class="sc-step" data-k="1963"><p class="year-tag">1963</p><p>畫面中間還是一塊一塊的田，旁邊有一片水塘。</p></div>
+    <div class="sc-step" data-k="1965"><p class="year-tag">1965</p><p>田地上出現了一排排長條形的房子。前一年，南機場公寓第一期剛落成。<a class="cite" href="#src-3">3</a></p></div>
+    <div class="sc-step" data-k="1968"><p class="year-tag">1968</p><p>房子更密了。上千戶人家陸續搬進來。</p></div>
+    <div class="sc-step" data-k="map"><p class="year-tag">1968 街圖</p><p>同一年的地圖上，這一塊直接寫著四個字：「國民住宅」。旁邊是忠義國校。</p></div>
+  </div>
+</section>
+
+<!-- 5｜夜市形成 -->
+<article class="story">
+  <p class="section-label reveal">夜市的雛形</p>
+  <h2 class="reveal">人住下來，<br>生意也聚起來</h2>
+  <p class="reveal">人一多，樓下就有人擺起攤來。民國五、六十年代，這一帶已經聚集了不少流動攤販。<a class="cite" href="#src-4" data-note="攤販聚集的年代目前來自二手介紹文章，仍待更可靠的史料確認。">4</a></p>
+  <p class="reveal">1986 年，這些攤販被納入管理，南機場夜市正式設立。<a class="cite" href="#src-4">4</a></p>
+</article>
+
+<section class="collage collage-signs">
+  <figure class="print tilt-r drop"><img class="develop" src="img/DSC_3092.jpg" alt="夜市巷子裡一排紅底白字的攤位號碼牌，24、26、30、32 一路往裡面排" loading="lazy"><figcaption class="hand">攤位號碼牌一路排過去：24、26、30、32……</figcaption></figure>
+  <figure class="print tilt-l drop zoomin"><img class="develop" src="img/DSC_3092_1986.jpg" alt="24 號攤位的號碼牌，下面的小貓標誌印著 NANJICHANG、1986、南機場夜市" loading="lazy"><figcaption class="hand">號碼牌下面印著「1986 南機場夜市」，夜市設立的那一年。</figcaption></figure>
+</section>
+
+<!-- 6｜抬頭看樓上 -->
+<section class="lookup film" id="s6">
+  <div class="lookup-sticky">
+    <div class="annotate" id="annotate">
+      <img src="img/DSC_3001.jpg" alt="南機場夜市入口，霓虹招牌下是擠滿人的攤位，右側是公寓的上方樓層" loading="lazy">
+      <div class="hl hl-shop"><span>一樓：攤位</span></div>
+      <div class="hl hl-up"><span>樓上：住家</span></div>
+    </div>
+  </div>
+  <div class="lookup-steps">
+    <div class="lk-step" data-hl="none"><p>另一個晚上，七點多。入口的招牌亮了，眼睛先被攤位的燈抓住。</p></div>
+    <div class="lk-step" data-hl="shop"><p>攤位之間沒什麼空隙，就開在公寓的一樓。</p></div>
+    <div class="lk-step" data-hl="up"><p>再往上，是一戶一戶的住家。樓下顧店的人，有些就住在樓上。但近幾年，出租的房子變多了，現在上面的住的人與攤位其實沒有太多關係。</p></div>
+  </div>
+</section>
+
+<!-- 字卡：第二章 -->
+<section class="intertitle film">
+  <div class="it-card reveal"><p class="it-no">第二章</p><p class="it-title">燈亮之後</p><p class="it-sub">晚上七點到九點多</p></div>
+</section>
+
+<!-- 7｜今日夜市：膠捲底片條 -->
+<section class="reel-wrap">
+  <div class="story">
+    <h2 class="reveal">人潮從七點開始湧進來</h2>
+    <p class="reveal">雞肉飯排到路中間，黑輪攤的蒸氣一直往上冒。騎車經過的人只能放慢，從人群裡慢慢鑽過去。</p>
+  </div>
+  <div class="hscroll" id="hscroll"><div class="hscroll-sticky">
+  <div class="strip" id="reel" aria-label="夜市照片，以底片條呈現">
+    <figure><span class="edge">SAFETY FILM 400　▸ 1</span><div class="frame"><img src="img/DSC_3007.jpg" alt="烤肉串攤，客人圍在攤前"><span class="stamp">'26 11 30 19:29</span></div><figcaption>烤肉串的燈箱，圓圓的一顆。</figcaption></figure>
+    <figure><span class="edge">▸ 2</span><div class="frame"><img src="img/DSC_3009.jpg" alt="黑輪攤的玻璃櫃裡擺滿食材"><span class="stamp">'26 11 30 19:32</span></div><figcaption>玻璃櫃裡的黑輪、玉米、甜不辣。</figcaption></figure>
+    <figure><span class="edge">▸ 3</span><div class="frame"><img src="img/DSC_3013.jpg" alt="雞肉飯攤前排隊的客人，店員戴著手套忙著"><span class="stamp">'26 11 30 19:33</span></div><figcaption>雞肉飯攤前，隊伍沒斷過。</figcaption></figure>
+    <figure><span class="edge">SAFETY FILM 400　▸ 4</span><div class="frame"><img src="img/DSC_3016.jpg" alt="雞肉飯店裡坐滿吃飯的客人"><span class="stamp">'26 11 30 19:34</span></div><figcaption>店裡每張桌子都坐滿了。</figcaption></figure>
+    <figure><span class="edge">▸ 5</span><div class="frame"><img src="img/DSC_3020.jpg" alt="主街上的人潮"><span class="stamp">'26 11 30 19:42</span></div><figcaption>主街上，人走得很慢。</figcaption></figure>
+    <figure><span class="edge">▸ 6</span><div class="frame"><img src="img/DSC_3025.jpg" alt="一位長輩走過攤位前"><span class="stamp">'26 11 30 19:48</span></div><figcaption>有人來吃飯，也有人只是路過。</figcaption></figure>
+    <figure><span class="edge">SAFETY FILM 400　▸ 7</span><div class="frame"><img src="img/DSC_3029.jpg" alt="攤位前的桌子坐滿吃東西的人，後面還有人在等"><span class="stamp">'26 11 30 20:05</span></div><figcaption>八點，位子全坐滿了。</figcaption></figure>
+    <figure><span class="edge">▸ 8</span><div class="frame"><img src="img/DSC_3032.jpg" alt="一碗滷肉、一碗湯擺在桌上"><span class="stamp">'26 11 30 20:07</span></div><figcaption>一碗滷肉，一碗湯。</figcaption></figure>
+    <figure><span class="edge">▸ 9</span><div class="frame"><img src="img/DSC_3040.jpg" alt="煎台前忙碌的手"><span class="stamp">'26 11 30 20:22</span></div><figcaption>煎台前，手沒有停過。</figcaption></figure>
+    <figure><span class="edge">▸ 10</span><div class="frame"><img src="img/DSC_3045.jpg" alt="掛著紅燈籠的攤位與店面"><span class="stamp">'26 11 30 20:26</span></div><figcaption>紅燈籠一路掛過去。</figcaption></figure>
+        <figure><span class="edge">▸ 11</span><div class="frame"><img src="img/DSC_3078.jpg" alt="兩位戴帽子的師傅在攤位上烤車輪餅"><span class="stamp">'26 11 30 21:00</span></div><figcaption>九點了，車輪餅的師傅還在烤。</figcaption></figure>
+  </div>
+  </div></div>
+</section>
+
+<!-- 手與火：一面牆的短片 -->
+<section class="clip-wall">
+  <div class="story">
+    <p class="section-label reveal">攤位裡面</p>
+    <h2 class="reveal">火一直沒有關</h2>
+    <p class="reveal">烤架、蒸籠、油鍋，一攤接著一攤。</p>
+  </div>
+  <p class="wall-hint">滑過畫面（手機點一下），可以聽見那一攤的聲音</p>
+  <div class="wall">
+    <figure class="w-a film"><video class="loop-clip" data-src="media/grill.mp4" muted loop playsinline preload="none"></video><figcaption>烤架上的串燒</figcaption></figure>
+    <figure class="w-b film"><video class="loop-clip" data-src="media/steam.mp4" muted loop playsinline preload="none"></video><figcaption>剛起鍋的一籠</figcaption></figure>
+    <figure class="w-c film"><video class="loop-clip" data-src="media/greens.mp4" muted loop playsinline preload="none"></video><figcaption>燙青菜</figcaption></figure>
+    <figure class="w-d film"><video class="loop-clip" data-src="media/fry.mp4" muted loop playsinline preload="none"></video><figcaption>油鍋前</figcaption></figure>
+    <figure class="w-e film"><video class="loop-clip" data-src="media/crowd.mp4" muted loop playsinline preload="none"></video><figcaption>主街，晚上七點半</figcaption></figure>
+  </div>
+</section>
+
+<!-- 字卡：第三章 -->
+<section class="intertitle film">
+  <div class="it-card reveal"><p class="it-no">第三章</p><p class="it-title">日常持續，<br>更新也在推進</p></div>
+</section>
+
+<!-- 8｜議題轉折 -->
+<section class="turn">
+  <div class="story">
+    <p class="reveal">夜市每天照常開。同一段時間，南機場整宅的都市更新已經一區一區開始了。</p>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><span class="num" data-to="196">0</span><span class="unit">戶</span><p>單元四現在住的戶數，室內多在 12 坪以下<a class="cite" href="#src-8">8</a></p></div>
+    <div class="stat reveal"><span class="num" data-to="5">0</span><span class="unit">層</span><p>現在的老公寓高度<a class="cite" href="#src-8">8</a></p></div>
+    <div class="stat reveal"><span class="num" data-to="24">0</span><span class="unit">層</span><p>改建後規劃的大樓高度<a class="cite" href="#src-7">7</a></p></div>
+  </div>
+  <ol class="timeline">
+    <li class="reveal"><time class="cal"><span class="cal-y">2024</span><span class="cal-d">9/30</span></time><p>單元三簽約，是南機場整宅第一個招商成功的公辦都更案。<a class="cite" href="#src-5">5</a></p></li>
+    <li class="reveal"><time class="cal"><span class="cal-y">2026</span><span class="cal-d">9 月</span></time><p>單元二的住戶意願，達到第一階段 75% 門檻。<a class="cite" href="#src-6">6</a></p></li>
+    <li class="reveal"><time class="cal"><span class="cal-y">2026</span><span class="cal-d">10/13</span></time><p>單元四簽約，規劃改建為兩棟地上 24 層、地下 4 層的大樓。<a class="cite" href="#src-7">7</a></p></li>
+    <li class="reveal"><time class="cal"><span class="cal-y">2026</span><span class="cal-d">秋</span></time><p>單元五公告招商。<a class="cite" href="#src-6">6</a></p></li>
+  </ol>
+  <p class="aside light reveal">這些是個別更新單元的進度，不等於整座夜市要搬走。</p>
+</section>
+
+<!-- 9｜更新範圍 -->
+<section class="person dark">
+  <div class="person-media"><figure class="print tilt-l drop"><img class="develop" src="img/DSC_3113.jpg" alt="夜裡的南機場公寓，幾扇窗還亮著燈，陽台裝著鐵窗" loading="lazy"><figcaption class="hand">九點多，樓上的窗還亮著。</figcaption></figure></div>
+  <div class="person-text reveal">
+    <p class="section-label light">範圍</p>
+    <h2>這次更新，<br>涉及哪一塊地方？</h2>
+    <p>單元四在中華路二段及 307 巷周邊，基地大約 1,136 坪，現在是兩棟五層樓的老公寓。<a class="cite" href="#src-7">7</a><a class="cite" href="#src-8" data-note="拆除與施工的確切邊界，目前沒有找到公開的可靠圖資，因此這裡不畫出範圍。">8</a></p>
+  </div>
+</section>
+
+<!-- 10｜店家怎麼說：便條拼貼 -->
+<div class="tarp" aria-hidden="true"></div>
+<section class="voices">
+  <div class="story">
+    <p class="section-label reveal">攤位前的對話</p>
+    <h2 class="reveal">搬去哪裡？<br>每個人都說：不太可能搬。</h2>
+    <p class="reveal">趁著客人少的空檔，我們問了攤位上的人同一件事：改建之後，怎麼辦？</p>
+  </div>
+  <div class="notes">
+    <article class="note n1 drop">
+      <figure class="print"><img src="img/MVI_9929.jpg" alt="福州胡椒餅攤，店家在攤子裡準備" loading="lazy"></figure>
+      <h3>林先生<span>胡椒餅，開店 5 年</span></h3>
+      <p>因為疫情時期被資遣的廚師，轉而來擺攤。下午三點開爐，做到晚上十點，收拾完要到凌晨三點才能休息。這幾年外國觀光客比疫情前還多，外帶的人也變多了。</p>
+      <p>都更之後要去哪裡，他還沒有打算。整個市場搬去中繼站？他覺得有難度。</p>
+    </article>
+    <article class="note n2 drop">
+      <figure class="print"><img src="img/IMG_9930.jpg" alt="陳記豬血糕攤車" loading="lazy"></figure>
+      <h3>莊阿姨<span>豬血糕，五十多年</span></h3>
+      <p>從婆婆手上接下攤子。對都更沒有特別的意見，就等政府進一步的通知。</p>
+    </article>
+    <article class="note n3 drop">
+      <figure class="print"><img src="img/IMG_9954.jpg" alt="八棟圓仔湯的招牌" loading="lazy"></figure>
+      <h3>圓仔湯老闆娘<span>八棟圓仔湯，店開了很久，也住在樓上</span></h3>
+      <p>她說這裡都更已經講了一二十年，結果還是沒有著落。這次真的開始簽約了，她還是不太相信。「如果真的要搬，還是覺得很可惜。」</p>
+      <p>搬去中繼市場，她覺得很難；聽說談判的情況並不樂觀。</p>
+    </article>
+    <article class="note n4 drop">
+      <figure class="print"><img src="img/IMG_9948.jpg" alt="一盤雞肉飯" loading="lazy"></figure>
+      <h3>住在這裡的阿姨<span>雞肉飯攤退休員工</span></h3>
+      <p>以前在雞肉飯攤工作，現在退休了。她說這一帶的住戶，很多是租屋的人。</p>
+      <p>改建，她不覺得可惜。但她認為都更雖然定了，具體方案還沒出來，做起來不容易；要搬去中繼市場？那麼多攤位，不太可能。</p>
+    </article>
+  </div>
+  <p class="pull hand reveal">攤商普遍認為：<br>在都更案裡自己沒有什麼話語權，就是等政府公告，到時候再來想要怎麼辦。至於整座市場要搬去中繼點，大家都覺得很難。</p>
+</section>
+
+<!-- 11｜已知與未知 -->
+<section class="known">
+  <div class="story">
+    <p class="section-label reveal">簽約之後</p>
+    <h2 class="reveal">日常要怎麼接下去？</h2>
+  </div>
+  <div class="known-grid">
+    <div class="paper doc reveal">
+      <span class="seal" aria-hidden="true">已確定</span>
+      <h3>公文上寫了的</h3>
+      <ul>
+        <li>單元四已簽約，實施者是臺北市住都中心，出資者是都美建設。<a class="cite" href="#src-7">7</a></li>
+        <li>單元四住戶的模擬選配意願是 92.82%。<a class="cite" href="#src-8">8</a></li>
+        <li>所有權人的中繼安置有租金補貼，市府也在研議用九號基地的社宅當中繼住宅。<a class="cite" href="#src-9">9</a></li>
+      </ul>
+    </div>
+    <div class="paper memo reveal">
+      <h3>還沒有人回答的</h3>
+      <ul>
+        <li>攤商要搬去哪裡？有沒有中繼市場？</li>
+        <li>有沒有補償？怎麼補償？</li>
+        <li>什麼時候動工、什麼時候要搬？<a class="cite" href="#src-10" data-note="建商受訪時估計最快 2029 年動工，這不是市府公布的時程。">10</a></li>
+        <li>蓋好之後，原本的攤位和店面，能不能回來？</li>
+      </ul>
+      <p class="memo-foot">截至 2026.12.16，官方資料裡都還沒有說明。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12｜收攤：影片蒙太奇 -->
+<section class="closing">
+  <div class="story">
+    <p class="section-label light reveal">九點以後</p>
+    <h2 class="reveal">人散了，燈還亮著</h2>
+  </div>
+  <div class="close-seq">
+    <figure class="cs print tilt-r drop"><img class="develop" src="img/DSC_3087.jpg" alt="九點多的巷子，人變少了，路中間擺著橘色三角錐" loading="lazy"><figcaption class="hand">21:08　九點過後，巷子空了一點，路中間擺著三角錐。</figcaption></figure>
+    <figure class="cs film drop"><video class="loop-clip" data-src="media/closing.mp4" muted loop playsinline preload="none"></video><figcaption class="hand">21:16　桌子空了，有人拿起掃把開始掃地。</figcaption></figure>
+    <figure class="cs film drop"><video class="loop-clip" data-src="media/closing2.mp4" muted loop playsinline preload="none"></video><figcaption class="hand">21:19　攤子裡洗洗刷刷，東西一袋一袋打包起來。</figcaption></figure>
+    <figure class="cs film drop"><video class="loop-clip" data-src="media/pack.mp4" muted loop playsinline preload="none"></video><figcaption class="hand">21:20　推車堆滿東西，路邊有人坐下來歇一會。</figcaption></figure>
+    <figure class="cs film drop wide"><video class="loop-clip" data-src="media/late.mp4" muted loop playsinline preload="none"></video><figcaption class="hand">21:21　回頭看，招牌的燈還亮著。</figcaption></figure>
+  </div>
+  <div class="story">
+    <p class="reveal">晚上九點多，攤子沒有全部都收，有的還在煎、有的已經在掃地，有人推著推車慢慢走回去。</p>
+    <p class="reveal">莊阿姨的豬血糕做到晚上十一點。胡椒餅的林先生說，收拾完要到凌晨三點才能休息。第二天下午，攤車又會一台一台推出來。至少現在還會。</p>
+  </div>
+</section>
+
+<!-- 13｜回到街道：燈慢慢變暗 -->
+<section class="dimmer film" id="s12">
+  <div class="dimmer-stage"><img id="dimImg" src="img/DSC_3021.jpg" alt="南機場夜市主街，兩側攤位燈火通明，人潮擠滿巷道" loading="lazy"></div>
+  <div class="dimmer-steps">
+    <p class="dm-step">再看一次，這條街。</p>
+    <p class="dm-step">這是它在 2026 年冬天的樣子。</p>
+    <p class="dm-step">房子會重新蓋起來。<br>樓下的燈，會不會跟著回來？</p>
+  </div>
+</section>
+
+<!-- 14｜結尾 -->
+<section class="ending film">
+  <div class="story">
+    <h2 class="reveal">新的房子之外，<br>哪些日常也需要被安頓？</h2>
+    <p class="reveal">攤位、熟客、下午兩點推出來的攤車，還有樓上的窗。在改建之前，它們都還在這裡。</p>
+    <div class="end-links reveal"><a href="#s1">回到開頭</a><a href="#sources">資料來源</a></div>
+  </div>
+  <div class="roll" id="credits">
+    <div class="roll-in">
+      <p class="roll-title">樓下的夜市，樓上的日子</p>
+      <div class="roll-block"><p class="roll-role">製作</p><p class="roll-names">鍾德蓉<br>李翊瑄<br>黃天慧</p></div>
+      <div class="roll-block"><p class="roll-role">文字・攝影・剪輯</p><p class="roll-names">鍾德蓉　李翊瑄　黃天慧</p></div>
+      <div class="roll-block"><p class="roll-role">受訪</p><p class="roll-names">林先生　胡椒餅<br>莊阿姨　豬血糕<br>八棟圓仔湯老闆娘<br>住在這裡的阿姨</p></div>
+      <div class="roll-block"><p class="roll-role">拍攝</p><p class="roll-names">2026 年 11 月 30 日　晚上<br>2026 年 12 月 7 日　下午至傍晚<br>臺北・南機場夜市</p></div>
+      <p class="roll-note">訪談內容皆為摘要，非逐字引述。照片、影片與聲音版權屬製作團隊。</p>
+    </div>
+  </div>
+  <div class="sources story" id="sources">
+    <h3>資料來源</h3>
+    <ol>
+      <li id="src-1">〈二戰時期日本海陸軍在臺灣之飛行場〉，頁 45。<a href="https://student.hlc.edu.tw/hualien/action/file/337/20160926164411181.pdf">PDF</a>　<span class="todo-inline">作者與出處待確認</span></li>
+      <li id="src-2">關鍵評論網，南機場公寓相關報導。<a href="https://www.thenewslens.com/article/162560">連結</a>　「南」字由來為一般說法</li>
+      <li id="src-3">中央研究院人社中心 GIS 專題中心，臺北市百年歷史地圖。<a href="https://gissrv4.sinica.edu.tw/gis/taipei.aspx">連結</a>；落成年份見工商時報，2024/09/15。<a href="https://www.ctee.com.tw/news/20240915700007-430602">連結</a></li>
+      <li id="src-4">uptogo〈南機場夜市多久了？〉；遠見城市學〈南機場夜市真的藏機場！〉，2025/01/08。<a href="https://city.gvm.com.tw/article/118353">連結</a>　皆為二手資料</li>
+      <li id="src-5">風傳媒，南機場單元三簽約報導，2024/09/30。<a href="https://www.storm.mg/keyword/南機場">連結</a></li>
+      <li id="src-6">工商時報，2026/10/13。<a href="https://wantrich.chinatimes.com/news/20261013900600-420501">連結</a></li>
+      <li id="src-7">經濟日報〈南機場再起飛！都美建設拿「單元四」公辦都更案〉，2026/10/13。<a href="https://money.udn.com/money/story/5621/9811993">連結</a></li>
+      <li id="src-8">聯合報〈403地震損南機場整宅 單元四都更招商成功〉，2026/07/31。<a href="https://udn.com/news/story/7241/9662415">連結</a></li>
+      <li id="src-9">經濟日報，南機場中繼宅九號基地報導（北市更新處說明）。<a href="https://money.udn.com/money/story/5621/9274398">連結</a></li>
+      <li id="src-10">三立新聞網，2026/07/30（都美建設總經理受訪）。<a href="https://www.setn.com/news/1881277">連結</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="main.js"></script>
+</body>
+</html>
