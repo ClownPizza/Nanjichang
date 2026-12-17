@@ -1,8 +1,14 @@
 (function(){
+  /* 重新整理後回到最上面 */
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener('load', function(){ window.scrollTo(0, 0); });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var body = document.body;
-  var wantSound = true; try { wantSound = localStorage.getItem('nanjichang-sound') !== 'off'; } catch(e){}
-  var ambGain = 0, ambGainT = 0, duck = 1, duckT = 1;
+  var wantSound = true, wantMusic = true;
+  try { wantSound = localStorage.getItem('njc-amb-v2') !== 'off'; wantMusic = localStorage.getItem('njc-music-v2') !== 'off'; } catch(e){}
+  var ambGain = 0, ambGainT = 0, musGain = 0, musGainT = 0, duck = 1, duckT = 1, mduck = 1, mduckT = 1, ambLevel = .85, musLevel = 0;
 
   /* ---------- 老電影效果：開關（記在這台電腦上） ---------- */
   var toggle = document.getElementById('filmToggle');
@@ -39,12 +45,14 @@
   var leader = document.getElementById('leader');
   var leaderEnded = false;
   function endLeader(){ if(leaderEnded) return; leaderEnded = true; leader.classList.add('done'); setTimeout(function(){ leader.style.display = 'none'; }, 1500); }
+  var runLeader = function(){};
   if(reduce || filmOff){ leader.style.display = 'none'; leaderEnded = true; }
-  else {
+  else { runLeader = function(){
     var T_WARM = 500, PER = 1000, T_BURN = 700, TOTAL = T_WARM + 3 * PER + T_BURN;
     setTimeout(endLeader, TOTAL);
     setTimeout(endLeader, 5000);   // 保險：最多 5 秒
     leader.addEventListener('click', function(){ startSound(); endLeader(); });
+    document.getElementById('leaderSkip').addEventListener('click', function(ev){ ev.stopPropagation(); startSound(); endLeader(); });
     try {
       var cvs = document.getElementById('leaderCanvas'), ctx = cvs.getContext('2d');
       var W, H;
@@ -107,7 +115,19 @@
       frame();
       var tick = setInterval(function(){ if(leaderEnded){ clearInterval(tick); return; } frame(); }, 1000 / 18);
     } catch(err){ endLeader(); }
-  }
+  }; }
+
+  /* ---------- 開始放映：一定要點一下才進來，這一下同時打開聲音、開始倒數 ---------- */
+  var gate = document.getElementById('gate');
+  document.documentElement.classList.add('gated');
+  document.getElementById('gateBtn').addEventListener('click', function(){
+    startSound();
+    gate.classList.add('open');
+    document.documentElement.classList.remove('gated');
+    window.scrollTo(0, 0);
+    runLeader();
+    setTimeout(function(){ gate.style.display = 'none'; }, 1200);
+  });
 
   /* ---------- 捲動：進度條、視差、燈暗 ---------- */
   var bar = document.getElementById('progress');
@@ -163,6 +183,17 @@
     es.forEach(function(e){ if(e.isIntersecting) setOpener(+e.target.dataset.step); });
   },{rootMargin:'-48% 0px -48% 0px'});
   document.querySelectorAll('.op-step').forEach(function(s){ opIO.observe(s); });
+  // 第 3→4 屏跟著捲動慢慢變：捲多少、暗多少；文字框淡出、「樓下做生意」淡入，中間有一段交疊
+  var step4 = document.querySelector('.op-step[data-step="4"]'), opSt = document.getElementById('openerStage');
+  function opBlend(){
+    var vh = window.innerHeight, t = step4.getBoundingClientRect().top;
+    var p = Math.max(0, Math.min(1, (vh * 1.05 - t) / (vh * .9)));
+    var e = p * p * (3 - 2 * p);
+    stage.style.setProperty('--p4', e.toFixed(3));
+    stage.style.setProperty('--a3', Math.max(0, 1 - e * 1.8).toFixed(3));
+    stage.style.setProperty('--a4', Math.max(0, Math.min(1, (e - .35) / .55)).toFixed(3));
+  }
+  window.addEventListener('scroll', opBlend, {passive:true}); window.addEventListener('resize', opBlend); opBlend();
 
   /* ---------- 封面影片：有 media/opening.mp4 才淡入 ---------- */
   var cv = document.getElementById('coverVideo');
@@ -217,39 +248,69 @@
   document.querySelectorAll('.num').forEach(function(n){ nIO.observe(n); });
 
 
-  /* ---------- 夜市的聲音：預設開；瀏覽器要使用者先點一下才准出聲，所以第一次點擊或按鍵時開始 ---------- */
-  var sb = document.getElementById('soundToggle');
-  function setSoundBtn(){ sb.setAttribute('aria-pressed', String(wantSound)); sb.setAttribute('data-tip', wantSound ? '關掉聲音' : '打開夜市的聲音'); }
-  function startSound(){
-    if(!wantSound) return;
-    var pr = amb.play(); ambGainT = 1;
-    if(pr && pr.catch) pr.catch(function(){});
+  /* ---------- 聲音：夜市環境音＋音樂，各自一個開關 ----------
+     封面：只有環境音，大聲一點。往下捲離開封面：音樂淡入、環境音淡小但一直都在。
+     影片牆出聲時，兩個都讓位。瀏覽器要使用者先點一下才准出聲，所以第一次點擊或按鍵時開始。 */
+  var sb = document.getElementById('soundToggle'), mb = document.getElementById('musicToggle'), mus = document.getElementById('music');
+  var coverEl = document.getElementById('s1');
+  function setBtns(){
+    sb.setAttribute('aria-pressed', String(wantSound)); sb.setAttribute('data-tip', wantSound ? '關掉夜市環境音' : '打開夜市環境音');
+    mb.setAttribute('aria-pressed', String(wantMusic)); mb.setAttribute('data-tip', wantMusic ? '關掉音樂' : '打開音樂');
   }
-  // 所有音量變化都慢慢來：環境音的總開關、燈暗時變小、影片出聲時讓位
-  (function ambLoop(){
+  function play(el){ var pr = el.play(); if(pr && pr.catch) pr.catch(function(){}); }
+  // 音樂：點擊時只「解鎖」（播一下就停、回到 0 秒），第一次捲過封面才從頭播
+  var musStarted = false, musUnlocked = false;
+  function startMusic(){
+    musGainT = 1;
+    if(musStarted){ play(mus); return; }
+    if(musUnlocked) return;
+    musUnlocked = true;
+    var pr = mus.play();
+    if(pr && pr.then) pr.then(function(){ if(!musStarted){ mus.pause(); mus.currentTime = 0; } }).catch(function(){ musUnlocked = false; });
+    else if(!musStarted){ mus.pause(); mus.currentTime = 0; }
+  }
+  function startSound(){
+    if(wantSound){ play(amb); ambGainT = 1; }
+    if(wantMusic) startMusic();
+  }
+  setInterval(function soundLoop(){
+    var onCover = coverEl.getBoundingClientRect().bottom > window.innerHeight * .55;
+    ambLevel += ((onCover ? .85 : .3) - ambLevel) * .03;
+    if(!onCover && wantMusic && musUnlocked && !musStarted){ musStarted = true; musLevel = 0; mus.currentTime = 0; play(mus); }
+    musLevel += ((onCover ? 0 : .45) - musLevel) * .02;
     ambGain += (ambGainT - ambGain) * .05;
+    musGain += (musGainT - musGain) * .05;
     duck += (duckT - duck) * .07;
-    var v = .5 * (1 - dimP) * ambGain * duck;
-    amb.volume = Math.max(0, Math.min(1, v));
+    mduck += (mduckT - mduck) * .07;
+    amb.volume = Math.max(0, Math.min(1, ambLevel * (1 - dimP) * ambGain * duck));
+    mus.volume = Math.max(0, Math.min(1, musLevel * (1 - dimP * .4) * musGain * mduck));
     if(ambGainT === 0 && ambGain < .01 && !amb.paused) amb.pause();
-    requestAnimationFrame(ambLoop);
-  })();
-  setSoundBtn();
+    if(musGainT === 0 && musGain < .01 && !mus.paused) mus.pause();
+  }, 40);
+  setBtns();
   sb.addEventListener('click', function(){
     if(wantSound && amb.paused){ startSound(); return; }   // 還沒開始過：這一下就是打開
     wantSound = !wantSound;
-    try { localStorage.setItem('nanjichang-sound', wantSound ? 'on' : 'off'); } catch(e){}
-    setSoundBtn();
-    if(wantSound) startSound(); else ambGainT = 0;
+    try { localStorage.setItem('njc-amb-v2', wantSound ? 'on' : 'off'); } catch(e){}
+    setBtns();
+    if(wantSound){ play(amb); ambGainT = 1; } else ambGainT = 0;
   });
+  mb.addEventListener('click', function(){
+    if(wantMusic && !musUnlocked){ startSound(); return; }
+    wantMusic = !wantMusic;
+    try { localStorage.setItem('njc-music-v2', wantMusic ? 'on' : 'off'); } catch(e){}
+    setBtns();
+    if(wantMusic) startMusic(); else musGainT = 0;
+  });
+  var GEST = ['pointerdown','pointerup','touchend','click','keydown'];
   function firstGesture(ev){
-    if(ev && ev.target && ev.target.closest && ev.target.closest('#soundToggle')) return;
-    document.removeEventListener('pointerdown', firstGesture, true);
-    document.removeEventListener('keydown', firstGesture, true);
+    if(ev && ev.target && ev.target.closest && ev.target.closest('#soundToggle, #musicToggle')) return;
     startSound();
+    setTimeout(function(){
+      if((!wantSound || !amb.paused) && (!wantMusic || musUnlocked)) GEST.forEach(function(t){ document.removeEventListener(t, firstGesture, true); });
+    }, 300);
   }
-  document.addEventListener('pointerdown', firstGesture, true);
-  document.addEventListener('keydown', firstGesture, true);
+  GEST.forEach(function(t){ document.addEventListener(t, firstGesture, true); });
 
   /* ---------- 短片：捲到附近才載入，看得到才播放 ---------- */
   var clipIO = new IntersectionObserver(function(es){
@@ -311,11 +372,11 @@
       wallFigs.forEach(function(f){ if(f !== fig && f.classList.contains('playing')) wallSound(f, false); });
       fig.classList.add('playing');
       if(v.paused){ var p0 = v.play(); if(p0 && p0.catch) p0.catch(function(){}); }
-      if(canSound()){ v.volume = 0; v.muted = false; fadeVol(v, .85, 700); duckT = .1; }
+      if(canSound()){ v.volume = 0; v.muted = false; fadeVol(v, .85, 700); duckT = .1; mduckT = .3; }
     } else {
       fig.classList.remove('playing');
       fadeVol(v, 0, 600, function(){ if(!fig.classList.contains('playing')) v.muted = true; });
-      if(!document.querySelector('.wall figure.playing')) duckT = 1;
+      if(!document.querySelector('.wall figure.playing')){ duckT = 1; mduckT = 1; }
     }
   }
   wallFigs.forEach(function(fig){
@@ -324,8 +385,84 @@
     fig.addEventListener('click', function(){ wallSound(fig, !fig.classList.contains('playing') || fig.querySelector('video').muted); });
   });
 
+  /* ---------- 把一段字拆成一個一個字（保留 <br> 和註解） ---------- */
+  function splitChars(el){
+    var out = [];
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          Array.from(n.nodeValue).forEach(function(c){
+            if(!c.trim()){ frag.appendChild(document.createTextNode(c)); return; }
+            var s = document.createElement('span'); s.className = 'ch'; s.textContent = c; frag.appendChild(s); out.push(s);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if(n.nodeType === 1 && n.tagName !== 'BR' && !n.classList.contains('cite')) walk(n);
+      });
+    })(el);
+    return out;
+  }
+  function playChars(chars, ms){
+    if(reduce){ chars.forEach(function(c){ c.classList.add('on'); }); return; }
+    chars.forEach(function(c, i){ setTimeout(function(){ c.classList.add('on'); }, i * ms); });
+  }
+
+  /* ---------- 章節頁：底圖亮起、片名浮出；第一章前的轉場句一個字一個字出現 ---------- */
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  chapters.forEach(function(ch){
+    var t = ch.querySelector('.typeit');
+    if(t){ ch._chars = splitChars(t); ch._typed = false; }
+  });
+  function onChapters(){
+    var vh = window.innerHeight;
+    chapters.forEach(function(ch){
+      var r = ch.getBoundingClientRect();
+      if(r.bottom < -vh || r.top > vh * 2) return;
+      var p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      if(ch.id === 'ch1'){
+        // 字跟著捲動一個一個浮現：從區塊進到畫面 70% 開始，到釘住後捲 35% 時全部出現
+        var span = vh * .7 + (r.height - vh) * .35;
+        var q = Math.min(1, Math.max(0, (vh * .7 - r.top) / span));
+        var nOn = Math.round(q * ch._chars.length);
+        ch._chars.forEach(function(c, i){ c.classList.toggle('on', i < nOn); });
+        var bg = ch.querySelector('.ch-bg');
+        bg.style.opacity = (.12 + .88 * Math.min(1, Math.max(0, (p - .3) / .35))).toFixed(3);
+        bg.style.transform = 'scale(' + (1.1 - .1 * p).toFixed(3) + ')';
+        ch.classList.toggle('titled', p > .62);
+      } else {
+        ch.classList.toggle('lit', r.top < vh * .6);
+        ch.classList.toggle('titled', p > .15);
+      }
+    });
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(onChapters); }, {passive:true});
+  window.addEventListener('resize', onChapters);
+  onChapters();
+
+  /* ---------- 手寫段：捲到時一個字一個字寫出來 ---------- */
+  document.querySelectorAll('.writeit').forEach(function(el){
+    var chars = splitChars(el);
+    var wIO = new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){ wIO.disconnect(); playChars(chars, 55); }
+    },{threshold:.35});
+    wIO.observe(el);
+  });
+
+  /* ---------- 更新單元地圖：哪段文字在中間，就亮哪一塊 ---------- */
+  var rmUnits = document.querySelectorAll('.rm-svg .u'), rmLabels = document.querySelectorAll('.rm-labels text[data-u]');
+  function setUnits(k){
+    var on = k === 'all' ? null : k.split('');
+    rmUnits.forEach(function(u){ var hit = on && on.indexOf(u.dataset.u) > -1; u.classList.toggle('on', !!hit); u.classList.toggle('dim', !!on && !hit); });
+    rmLabels.forEach(function(t){ t.classList.toggle('on', !!on && on.indexOf(t.dataset.u) > -1); });
+  }
+  var rmIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) setUnits(e.target.dataset.u); });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('.rm-step').forEach(function(s){ rmIO.observe(s); });
+
   /* ---------- 斷行：段落最後幾個字綁在一起，不讓一個字單獨一行 ---------- */
   document.querySelectorAll('main p, main figcaption, main h2, main li p, .cover-text p').forEach(function(el){
+    if(el.querySelector('.ch')) return;
     var disp = getComputedStyle(el).display; if(disp.indexOf('flex') > -1 || disp.indexOf('grid') > -1) return;
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), last = null, n;
     while((n = w.nextNode())){ if(n.nodeValue.trim() && !n.parentNode.closest('.cite, .stamp-inline, .nw')) last = n; }
