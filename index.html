@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" class="gated">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>樓下的夜市，樓上的日子｜南機場</title>
+<style>html{background:#0c0906}.gate{position:fixed;inset:0;z-index:100;background:#0c0906;opacity:1}html.gated,html.gated body{overflow:hidden}</style>
 <meta name="description" content="臺北南機場公寓的樓下，夜市從下午開到深夜。整宅都更已經簽約，攤位的下一步還沒有人說得準。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-label="開始觀看">
@@ -200,7 +201,7 @@
     </div>
   </div>
   <div class="lookup-steps">
-    <div class="lk-step" data-hl="none"><p>另一個晚上，七點多。入口的招牌亮了，眼睛先被攤位的燈抓住。</p></div>
+    <div class="lk-step" data-hl="none"><p>晚上七點多，入口的招牌亮了，眼睛先被攤位的燈抓住。</p></div>
     <div class="lk-step" data-hl="shop"><p>攤位之間沒什麼空隙，就開在公寓的一樓。</p></div>
     <div class="lk-step" data-hl="up"><p>再往上，是一戶一戶的住家。樓下顧店的人，有些就住在樓上。但近幾年，出租的房子變多了，現在上面的住的人與攤位其實沒有太多關係。</p></div>
   </div>
@@ -222,7 +223,7 @@
   </div>
   <div class="hscroll" id="hscroll"><div class="hscroll-sticky">
   <div class="strip" id="reel" aria-label="夜市照片，以底片條呈現">
-    <figure><span class="edge">SAFETY FILM 400　▸ 1</span><div class="frame"><img src="img/DSC_3007.jpg" alt="烤肉串攤，客人圍在攤前"><span class="stamp">'26 11 30 19:29</span></div><figcaption>烤肉串的燈箱，圓圓的一顆。</figcaption></figure>
+    <figure><span class="edge">SAFETY FILM 400　▸ 1</span><div class="frame"><img src="img/DSC_3007.jpg" alt="烤肉串攤，客人圍在攤前"><span class="stamp">'26 11 30 19:29</span></div><figcaption>烤肉串攤前，客人圍在攤子邊。</figcaption></figure>
     <figure><span class="edge">▸ 2</span><div class="frame"><img src="img/DSC_3009.jpg" alt="黑輪攤的玻璃櫃裡擺滿食材"><span class="stamp">'26 11 30 19:32</span></div><figcaption>玻璃櫃裡的黑輪、玉米、甜不辣。</figcaption></figure>
     <figure><span class="edge">▸ 3</span><div class="frame"><img src="img/DSC_3013.jpg" alt="雞肉飯攤前排隊的客人，店員戴著手套忙著"><span class="stamp">'26 11 30 19:33</span></div><figcaption>雞肉飯攤前，隊伍沒斷過。</figcaption></figure>
     <figure><span class="edge">SAFETY FILM 400　▸ 4</span><div class="frame"><img src="img/DSC_3017.jpg" alt="雞肉飯店裡，一排排桌子坐滿吃飯的客人"><span class="stamp">'26 11 30 19:35</span></div><figcaption>店裡每張桌子都坐滿了。</figcaption></figure>
@@ -298,41 +299,46 @@
 <section class="renewal-map" id="rmap">
   <div class="rm-sticky">
     <figure class="rm-fig">
-      <svg class="rm-svg" viewBox="0 0 1000 900" role="img" aria-label="南機場整宅七個更新單元和夜市位置的示意圖">
-        <defs><clipPath id="rmClip"><rect x="0" y="0" width="1000" height="900"/></clipPath></defs>
-        <g class="rm-roads" clip-path="url(#rmClip)">
-          <path class="road" d="M0 112 L560 132"/>
-          <path class="road" d="M184 128 L758 880"/>
-          <path class="road" d="M420 100 L642 368 L757 478 L853 600"/>
-          <path class="road" d="M480 500 L820 225"/>
-          <path class="road" d="M598 606 L915 358"/>
-          <path class="road" d="M716 712 L995 482"/>
-        </g>
-        <g class="rm-units">
-          <polygon class="u u-out" data-u="1" points="65,165 175,160 335,335 200,480 65,365"/>
-          <polygon class="u u-out" data-u="2" points="235,150 400,115 500,215 345,330"/>
-          <polygon class="u u-out" data-u="3" points="385,335 520,245 615,355 490,465"/>
-          <polygon class="u u-mk" data-u="4" points="510,495 625,378 740,480 595,600"/>
-          <polygon class="u u-mk" data-u="5" points="615,605 745,505 840,605 710,700"/>
-          <polygon class="u u-mk" data-u="6" points="668,370 800,245 905,355 770,470"/>
-          <polygon class="u u-mk" data-u="7" points="775,480 905,368 990,470 862,590"/>
-        </g>
-        <path class="rm-market" d="M642 368 L757 478 L853 600"/>
-        <g class="rm-labels">
-          <text x="190" y="320" data-u="1">單元一</text>
-          <text x="370" y="215" data-u="2">單元二</text>
-          <text x="502" y="362" data-u="3">單元三</text>
-          <text x="625" y="497" data-u="4">單元四</text>
-          <text x="728" y="610" data-u="5">單元五</text>
-          <text x="787" y="365" data-u="6">單元六</text>
-          <text x="882" y="485" data-u="7">單元七</text>
-          <text class="st" x="260" y="104" transform="rotate(2 260 104)">西藏路</text>
-          <text class="st" x="650" y="770" transform="rotate(53 650 770)">中華路二段</text>
-          <text class="st" x="430" y="497" transform="rotate(-39 430 497)">307巷</text>
-          <text class="st" x="590" y="650" transform="rotate(-38 590 650)">311巷</text>
-          <text class="st" x="795" y="700" transform="rotate(-40 795 700)">313巷</text>
-          <text class="st mkst" x="548" y="236" transform="rotate(50 548 236)">315巷5弄（易牙巷）</text>
-          <text class="st note" x="785" y="215">夜市主要範圍：單元四到七</text>
+      <svg class="rm-svg" viewBox="-175 -73 1336 896" role="img" aria-label="南機場整宅七個更新單元和夜市位置的示意圖">
+        <g transform="rotate(-38.5)">
+          <g class="rm-roads">
+            <polygon class="rband" points="-180,-24 570,381 570,414 -180,9"/>
+            <polygon class="rband" points="66,126 105,147 105,1065 66,1065"/>
+            <polygon class="rband" points="302,253 341,274 341,1005 302,1005"/>
+            <polygon class="rband" points="105,428 302,428 302,449 105,449"/>
+            <polygon class="rband" points="105,623 555,623 555,647 105,647"/>
+            <polygon class="rband" points="105,815 302,815 302,834 105,834"/>
+            <polygon class="rband" points="341,801 555,801 555,819 341,819"/>
+            <polygon class="rband" points="302,819 341,819 341,834 302,834"/>
+            <polygon class="rband" points="105,986 555,986 555,1007 105,1007"/>
+          </g>
+          <g class="rm-units">
+            <polygon class="u u-out" data-u="1" points="-39,103 58,155 58,427 -130,446 -156,244"/>
+            <polygon class="u u-out" data-u="2" points="113,179 299,275 299,425 113,425"/>
+            <polygon class="u u-out" data-u="3" points="113,452 299,452 299,617 113,617"/>
+            <polygon class="u u-mk" data-u="4" points="113,653 299,653 299,813 113,813"/>
+            <polygon class="u u-mk" data-u="5" points="113,837 299,837 299,981 113,981"/>
+            <polygon class="u u-mk" data-u="6" points="344,653 537,653 537,798 344,798"/>
+            <polygon class="u u-mk" data-u="7" points="344,822 537,822 537,968 344,968"/>
+          </g>
+          <path class="rm-market" d="M321 635 L321 996"/>
+          <g class="rm-labels">
+            <text x="-45" y="285" transform="rotate(38.5 -45 285)" data-u="1" dy=".35em">單元一</text>
+            <text x="206" y="353" transform="rotate(38.5 206 353)" data-u="2" dy=".35em">單元二</text>
+            <text x="206" y="534" transform="rotate(38.5 206 534)" data-u="3" dy=".35em">單元三</text>
+            <text x="206" y="733" transform="rotate(38.5 206 733)" data-u="4" dy=".35em">單元四</text>
+            <text x="206" y="909" transform="rotate(38.5 206 909)" data-u="5" dy=".35em">單元五</text>
+            <text x="440" y="725" transform="rotate(38.5 440 725)" data-u="6" dy=".35em">單元六</text>
+            <text x="440" y="895" transform="rotate(38.5 440 895)" data-u="7" dy=".35em">單元七</text>
+            <text class="st" x="-82" y="45" transform="rotate(28.4 -82 45)" dy=".35em">西藏路</text>
+            <text class="st" x="86" y="938" transform="rotate(90 86 938)" dy=".35em">中華路二段</text>
+            <text class="st mkst" x="321" y="420" transform="rotate(90 321 420)" dy=".35em">315巷5弄（易牙巷）</text>
+            <text class="st" x="203" y="438" dy=".35em" font-size="13">303巷</text>
+            <text class="st" x="570" y="635" dy=".35em" text-anchor="start">307巷</text>
+            <text class="st" x="570" y="818" dy=".35em" text-anchor="start">311巷</text>
+            <text class="st" x="570" y="996" dy=".35em" text-anchor="start">315巷</text>
+            <text class="st note" x="323" y="1039">夜市主要範圍：單元四到七</text>
+          </g>
         </g>
       </svg>
       <figcaption class="rm-credit">示意圖。單元範圍依臺北市政府提供的「南機場全區都更進度」圖重繪，位置與形狀為約略。<a class="cite" href="#src-11">11</a><a class="cite" href="#src-12">12</a></figcaption>
@@ -484,6 +490,6 @@
 
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="main.js?v=16"></script>
+<script src="main.js?v=20"></script>
 </body>
 </html>
